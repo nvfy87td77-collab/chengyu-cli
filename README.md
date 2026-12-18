@@ -1,32 +1,44 @@
 # chengyu-cli
 
-一个简单的中文成语查询与学习命令行工具（入门级开源项目）。
+简单的中文成语查询与学习工具（CLI + Web）
 
-## 功能
-
-- `random`: 随机显示一个成语及解释
-- `search <关键词>`: 搜索成语
-- `list`: 列出所有成语
-
-## 安装与使用
+## CLI 使用
 
 ```bash
-# 克隆仓库
-git clone https://github.com/nvfy87td77-collab/chengyu-cli.git
-cd chengyu-cli
-
-# 运行
 python chengyu.py random
 python chengyu.py search 画蛇
 python chengyu.py list
 ```
 
-## 开发
+## Web 服务（用于部署到隔离计算空间）
 
-本项目使用纯Python标准库，无外部依赖。
+```bash
+python web_server.py
+# 访问 http://localhost:8080/random
+# http://localhost:8080/search?q=画蛇
+```
 
-欢迎贡献更多成语数据或新功能！请查看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## 部署到隔离计算空间
 
-## 许可证
+1. 构建并推送镜像（平台不构建镜像）：
 
-MIT License
+```bash
+docker build -t ghcr.io/YOUR_USER/chengyu-cli:latest .
+docker push ghcr.io/YOUR_USER/chengyu-cli:latest
+```
+
+2. 修改 `k8s/chengyu.yaml`：
+   - 替换 `image:` 为你的镜像
+   - 替换 `host:` 为你的空间主机名
+
+3. 使用空间的 kubeconfig 部署：
+
+```bash
+kubectl --kubeconfig 你的kubeconfig apply -f k8s/chengyu.yaml
+```
+
+详见平台文档：https://docs.earnly.cn/kubeconfig
+
+## 贡献
+
+欢迎提交 PR 添加更多成语或功能！

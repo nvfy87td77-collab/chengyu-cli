@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chengyu
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chengyu
+  template:
+    metadata:
+      labels:
+        app: chengyu
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: chengyu
+          image: YOUR_IMAGE_HERE:latest  # 替换为你构建并推送的镜像，例如 ghcr.io/nvfy87td77-collab/chengyu-cli:latest
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chengyu
+spec:
+  selector:
+    app: chengyu
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chengyu
+spec:
+  ingressClassName: platform
+  rules:
+    - host: 你的空间主机名  # 替换为空间详情中的hostname
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: chengyu
+                port:
+                  number: 8080
