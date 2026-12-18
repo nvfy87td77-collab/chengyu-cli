@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "chengyu": "画蛇添足",
+    "pinyin": "huà shé tiān zú",
+    "explanation": "比喻做了多余的事，非但无益，反而不合适。",
+    "example": "他的演讲已经很完整了，再加那些例子简直是画蛇添足。",
+    "origin": "《战国策·齐策二》"
+  },
+  {
+    "id": 2,
+    "chengyu": "守株待兔",
+    "pinyin": "shǒu zhū dài tù",
+    "explanation": "比喻不主动努力，而存侥幸心理，希望得到意外的收获。",
+    "example": "要想成功，不能守株待兔，必须主动出击。",
+    "origin": "《韩非子·五蠹》"
+  },
+  {
+    "id": 3,
+    "chengyu": "亡羊补牢",
+    "pinyin": "wáng yáng bǔ láo",
+    "explanation": "比喻出了问题以后想办法补救，可以防止继续受损失。",
+    "example": "虽然已经晚了，但亡羊补牢，为时未晚。",
+    "origin": "《战国策·楚策》"
+  },
+  {
+    "id": 4,
+    "chengyu": "自相矛盾",
+    "pinyin": "zì xiāng máo dùn",
+    "explanation": "比喻自己说话做事前后抵触。",
+    "example": "他的说法自相矛盾，很难让人相信。",
+    "origin": "《韩非子·难一》"
+  },
+  {
+    "id": 5,
+    "chengyu": "井底之蛙",
+    "pinyin": "jǐng dǐ zhī wā",
+    "explanation": "比喻见识狭小的人。",
+    "example": "不要做井底之蛙，要多出去看看世界。",
+    "origin": "《庄子·秋水》"
+  }
+]

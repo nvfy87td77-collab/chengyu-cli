@@ -1,45 +1,58 @@
 #!/usr/bin/env python3
 """
-chengyu-cli: 简单的中文成语查询与学习命令行工具
+chengyu-cli: 简单的中文成语查询与学习工具
 """
 import argparse
 import json
 import random
 import os
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "data", "chengyu.json")
+DATA_FILE = os.path.join(os.path.dirname(__file__), "data", "chengyu.json")
 
 def load_data():
-    with open(DATA_PATH, "r", encoding="utf-8") as f:
+    if not os.path.exists(DATA_FILE):
+        print("数据文件未找到，请检查 data/chengyu.json")
+        return []
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
 def random_chengyu():
     data = load_data()
+    if not data:
+        return
     item = random.choice(data)
-    print(f"\n【{item['word']}】 ({item['pinyin']})")
-    print(f"释义：{item['meaning']}")
-    print(f"例句：{item['example']}\n")
+    print(f"📚 成语：{item['chengyu']}")
+    print(f"🎵 拼音：{item['pinyin']}")
+    print(f"💡 解释：{item['explanation']}")
+    print(f"📝 例句：{item['example']}")
+    print(f"📜 出处：{item.get('origin', 'N/A')}")
 
 def search_chengyu(keyword):
     data = load_data()
-    results = [item for item in data if keyword in item['word'] or keyword in item['meaning']]
+    results = [item for item in data if keyword in item['chengyu'] or keyword in item['explanation']]
     if not results:
-        print(f"未找到与 '{keyword}' 相关的成语")
+        print(f"未找到包含「{keyword}」的成语")
         return
+    print(f"找到 {len(results)} 个结果：")
     for item in results:
-        print(f"\n【{item['word']}】 ({item['pinyin']})")
-        print(f"释义：{item['meaning']}")
-        print(f"例句：{item['example']}")
-    print()
+        print(f"- {item['chengyu']} ({item['pinyin']}) : {item['explanation']}")
+
+def list_all():
+    data = load_data()
+    print(f"共 {len(data)} 个成语：")
+    for item in data:
+        print(f"- {item['chengyu']}")
 
 def main():
     parser = argparse.ArgumentParser(description="中文成语查询与学习CLI工具")
-    subparsers = parser.add_subparsers(dest="command")
+    sub = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("random", help="随机显示一个成语")
+    sub.add_parser("random", help="随机显示一个成语")
+    
+    search_p = sub.add_parser("search", help="搜索成语")
+    search_p.add_argument("keyword", help="关键词")
 
-    search_parser = subparsers.add_parser("search", help="搜索成语")
-    search_parser.add_argument("keyword", help="搜索关键词")
+    sub.add_parser("list", help="列出所有成语")
 
     args = parser.parse_args()
 
@@ -47,8 +60,8 @@ def main():
         random_chengyu()
     elif args.command == "search":
         search_chengyu(args.keyword)
-    else:
-        parser.print_help()
+    elif args.command == "list":
+        list_all()
 
 if __name__ == "__main__":
     main()
