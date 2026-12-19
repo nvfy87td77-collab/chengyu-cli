@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: chengyu
-          image: YOUR_IMAGE_HERE:latest  # 替换为你构建并推送的镜像，例如 ghcr.io/nvfy87td77-collab/chengyu-cli:latest
+          image: ghcr.io/nvfy87td77-collab/chengyu-cli:latest
           ports:
             - name: http
               containerPort: 8080
@@ -60,7 +60,7 @@ metadata:
 spec:
   ingressClassName: platform
   rules:
-    - host: 你的空间主机名  # 替换为空间详情中的hostname
+    - host: chengyu.earnly.cn
       http:
         paths:
           - path: /
